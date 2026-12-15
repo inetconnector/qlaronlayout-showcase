@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "options": {"algorithm": "auto", "profile": "balanced", "direction": "LR", "edgeRoutingStyle": "roundedOrthogonal"},
+  "nodes": [
+    {"id": "grp", "label": "Execution Cluster", "width": 100, "height": 100, "isContainer": true},
+    {"id": "a", "label": "Trigger", "width": 120, "height": 74, "ports": [{"id": "a.out", "side": "E", "offset": {"x": 120, "y": 28}}]},
+    {"id": "b", "label": "Orchestrator", "width": 160, "height": 120, "parent": "grp", "ports": [{"id": "b.in", "side": "W", "offset": {"x": 0, "y": 55}}, {"id": "b.out", "side": "E", "offset": {"x": 160, "y": 80}}]},
+    {"id": "c", "label": "Verifier", "width": 120, "height": 64, "parent": "grp", "ports": [{"id": "c.in", "side": "W", "offset": {"x": 0, "y": 32}}, {"id": "c.out", "side": "E", "offset": {"x": 120, "y": 32}}]},
+    {"id": "island", "label": "Audit Log", "width": 110, "height": 44, "ports": []}
+  ],
+  "edges": [
+    {"id": "ab", "source": {"node": "a", "port": "a.out"}, "target": {"node": "b", "port": "b.in"}, "label": "dispatch"},
+    {"id": "bc", "source": {"node": "b", "port": "b.out"}, "target": {"node": "c", "port": "c.in"}},
+    {"id": "cb", "source": {"node": "c", "port": "c.out"}, "target": {"node": "b", "port": "b.in"}, "label": "retry"}
+  ]
+}
