@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""CleanLayout 1.1 — Python ctypes Live Session, Properties & Native C-ABI Event Callback Demo."""
+"""VrelonLayout 1.1 — Python ctypes Live Session, Properties & Native C-ABI Event Callback Demo."""
 import ctypes, json, os
 from pathlib import Path
 
 EVENT_CB = ctypes.CFUNCTYPE(None, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_void_p)
 
 def main() -> None:
-    lib_path = os.environ.get("CLEANLAYOUT_LIB", "cleanlayout_ffi.dll")
+    lib_path = os.environ.get("VRELONLAYOUT_LIB", "vrelonlayout_ffi.dll")
     if not Path(lib_path).is_file():
-        print("Set CLEANLAYOUT_LIB to cleanlayout_ffi.dll/.so (download: https://renderlabels.com/cleanlayout/)")
+        print("Set VRELONLAYOUT_LIB to vrelonlayout_ffi.dll/.so (download: https://renderlabels.com/vrelonlayout/)")
         return
     lib = ctypes.CDLL(lib_path)
     lib.cl_session_create.argtypes = [ctypes.c_char_p]

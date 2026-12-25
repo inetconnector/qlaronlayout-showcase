@@ -1,5 +1,5 @@
-#ifndef CLEANLAYOUT_H
-#define CLEANLAYOUT_H
+#ifndef VRELONLAYOUT_H
+#define VRELONLAYOUT_H
 
 #include <stddef.h>
 #include <stdint.h>
@@ -59,4 +59,4 @@ char*      cl_session_drain_events_json(ClSession* session);
 }
 #endif
 
-#endif /* CLEANLAYOUT_H */
+#endif /* VRELONLAYOUT_H */

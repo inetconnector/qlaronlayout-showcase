@@ -1,18 +1,18 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace RenderLabels.CleanLayout
+namespace RenderLabels.VrelonLayout
 {
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate void ClEventCallback(uint eventCode, IntPtr eventJson, IntPtr userData);
 
     /// <summary>
-    /// Zero-dependency .NET 8 P/Invoke wrapper for CleanLayout 1.1 (Stateless + Stateful Session,
+    /// Zero-dependency .NET 8 P/Invoke wrapper for VrelonLayout 1.1 (Stateless + Stateful Session,
     /// Live Properties, Spatial Hit-Testing, Undo/Redo, GraphML/DOT &amp; Native Event Callbacks).
     /// </summary>
-    public static class CleanLayoutNative
+    public static class VrelonLayoutNative
     {
-        private const string LibName = "cleanlayout_ffi";
+        private const string LibName = "vrelonlayout_ffi";
 
         public const uint CL_EVENT_LAYOUT_STARTED = 1;
         public const uint CL_EVENT_PHASE_PROGRESS = 2;
@@ -55,46 +55,46 @@ namespace RenderLabels.CleanLayout
     }
 
     /// <summary>Idiomatic managed .NET Session with C# Event subscription, Properties &amp; Undo/Redo.</summary>
-    public sealed class CleanLayoutSession : IDisposable
+    public sealed class VrelonLayoutSession : IDisposable
     {
         private IntPtr _handle;
         private readonly ClEventCallback _nativeCb; // pinned delegate reference for GC safety
 
         public event Action<uint, string>? OnEvent;
 
-        public CleanLayoutSession(string graphJson)
+        public VrelonLayoutSession(string graphJson)
         {
-            _handle = CleanLayoutNative.cl_session_create(graphJson);
-            if (_handle == IntPtr.Zero) throw new InvalidOperationException("Failed to create CleanLayout session.");
+            _handle = VrelonLayoutNative.cl_session_create(graphJson);
+            if (_handle == IntPtr.Zero) throw new InvalidOperationException("Failed to create VrelonLayout session.");
             _nativeCb = (code, jsonPtr, _) =>
             {
                 string json = Marshal.PtrToStringUTF8(jsonPtr) ?? "{}";
                 OnEvent?.Invoke(code, json);
             };
-            CleanLayoutNative.cl_session_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
+            VrelonLayoutNative.cl_session_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
         }
 
-        public ulong Revision => CleanLayoutNative.cl_session_revision(_handle);
+        public ulong Revision => VrelonLayoutNative.cl_session_revision(_handle);
         public void SetProperty(string targetType, string targetId, string key, string value)
-            => CleanLayoutNative.cl_session_set_property(_handle, targetType, targetId, key, value);
+            => VrelonLayoutNative.cl_session_set_property(_handle, targetType, targetId, key, value);
         public string GetProperty(string targetType, string targetId, string key)
-            => CleanLayoutNative.Consume(CleanLayoutNative.cl_session_get_property(_handle, targetType, targetId, key));
+            => VrelonLayoutNative.Consume(VrelonLayoutNative.cl_session_get_property(_handle, targetType, targetId, key));
         public void MoveNode(string nodeId, double x, double y)
-            => CleanLayoutNative.cl_session_move_node(_handle, nodeId, x, y);
-        public bool Undo() => CleanLayoutNative.cl_session_undo(_handle) == 0;
-        public bool Redo() => CleanLayoutNative.cl_session_redo(_handle) == 0;
+            => VrelonLayoutNative.cl_session_move_node(_handle, nodeId, x, y);
+        public bool Undo() => VrelonLayoutNative.cl_session_undo(_handle) == 0;
+        public bool Redo() => VrelonLayoutNative.cl_session_redo(_handle) == 0;
         public string HitTest(double x, double y, double tolerance = 6.0)
-            => CleanLayoutNative.Consume(CleanLayoutNative.cl_session_hit_test(_handle, x, y, tolerance));
-        public string RenderSvg() => CleanLayoutNative.Consume(CleanLayoutNative.cl_session_render_svg(_handle));
-        public string ExportDot() => CleanLayoutNative.Consume(CleanLayoutNative.cl_session_export_dot(_handle));
-        public string ExportGraphMl() => CleanLayoutNative.Consume(CleanLayoutNative.cl_session_export_graphml(_handle));
+            => VrelonLayoutNative.Consume(VrelonLayoutNative.cl_session_hit_test(_handle, x, y, tolerance));
+        public string RenderSvg() => VrelonLayoutNative.Consume(VrelonLayoutNative.cl_session_render_svg(_handle));
+        public string ExportDot() => VrelonLayoutNative.Consume(VrelonLayoutNative.cl_session_export_dot(_handle));
+        public string ExportGraphMl() => VrelonLayoutNative.Consume(VrelonLayoutNative.cl_session_export_graphml(_handle));
 
         public void Dispose()
         {
             if (_handle != IntPtr.Zero)
             {
-                CleanLayoutNative.cl_session_set_event_callback(_handle, null, IntPtr.Zero);
-                CleanLayoutNative.cl_session_destroy(_handle);
+                VrelonLayoutNative.cl_session_set_event_callback(_handle, null, IntPtr.Zero);
+                VrelonLayoutNative.cl_session_destroy(_handle);
                 _handle = IntPtr.Zero;
             }
         }

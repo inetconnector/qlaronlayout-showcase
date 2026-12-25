@@ -1,7 +1,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
-#include "cleanlayout.h"
+#include "vrelonlayout.h"
 
 struct ClFree { void operator()(char* p) const noexcept { cl_free_string(p); } };
 struct ClSessFree { void operator()(ClSession* s) const noexcept { cl_session_destroy(s); } };
@@ -21,6 +21,6 @@ int main() {
     cl_session_set_property(sess.get(), "graph", "graph", "theme", "dark");
     cl_session_move_node(sess.get(), "a", 30.0, 50.0);
     std::unique_ptr<char, ClFree> svg(cl_session_render_svg(sess.get()));
-    std::cout << "CleanLayout C++ v" << cl_api_version() << " | SVG=" << (svg ? std::string(svg.get()).size() : 0) << "B | Events=" << events << "\n";
+    std::cout << "VrelonLayout C++ v" << cl_api_version() << " | SVG=" << (svg ? std::string(svg.get()).size() : 0) << "B | Events=" << events << "\n";
     return 0;
 }

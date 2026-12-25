@@ -1,4 +1,4 @@
-"""CleanLayout Python OO SDK with Properties, Undo/Redo & Native Events (ctypes)."""
+"""VrelonLayout Python OO SDK with Properties, Undo/Redo & Native Events (ctypes)."""
 from __future__ import annotations
 import ctypes, json, os, sys
 from pathlib import Path
@@ -9,7 +9,7 @@ CL_EVENT_CB = ctypes.CFUNCTYPE(None, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_
 def _load_lib(lib_path: str | None = None):
     if lib_path is None:
         root = Path(__file__).resolve().parents[2]
-        cand = "cleanlayout_ffi.dll" if os.name == "nt" else "libcleanlayout_ffi.so"
+        cand = "vrelonlayout_ffi.dll" if os.name == "nt" else "libvrelonlayout_ffi.so"
         lib_path = str(root / "target" / "release" / cand)
     lib = ctypes.CDLL(lib_path)
     vp, cs, i32, u64, f64 = ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_uint64, ctypes.c_double
@@ -53,7 +53,7 @@ class LayoutSession:
         self._lib = _load_lib(lib_path)
         self._h = self._lib.cl_session_create(graph_json.encode("utf-8"))
         if not self._h:
-            raise ValueError("Failed to create CleanLayout session")
+            raise ValueError("Failed to create VrelonLayout session")
         self._handlers: list[Callable[[int, dict[str, Any]], None]] = []
         self._cb_ref = CL_EVENT_CB(self._dispatch)
         self._lib.cl_session_set_event_callback(self._h, self._cb_ref, None)
@@ -115,4 +115,4 @@ if __name__ == "__main__":
         svg = sess.render_svg()
         assert "<svg" in svg
         assert len(events) >= 3
-        print(f"CleanLayout Python OO PASS (version={sess.version}, rev={sess.revision}, events={len(events)}, svg={len(svg)}B)")
+        print(f"VrelonLayout Python OO PASS (version={sess.version}, rev={sess.revision}, events={len(events)}, svg={len(svg)}B)")

@@ -1,5 +1,5 @@
-/** CleanLayout TypeScript / WASM API Definitions */
-export interface CleanLayoutSession {
+/** VrelonLayout TypeScript / WASM API Definitions */
+export interface VrelonLayoutSession {
   readonly version: string;
   readonly revision: number;
   onEvent(handler: (eventCode: number, payload: Record<string, unknown>) => void): void;

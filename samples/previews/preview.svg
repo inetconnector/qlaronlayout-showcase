@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -138.0 636.0 402.0" width="636" height="402" role="img" aria-label="CleanLayout Automatic Graph Diagram">
-  <!-- Producer: CleanLayout 1.0 Evaluation — renderlabels.com/cleanlayout/ -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.0 -138.0 636.0 402.0" width="636" height="402" role="img" aria-label="VrelonLayout Automatic Graph Diagram">
+  <!-- Producer: VrelonLayout 1.0 Evaluation — renderlabels.com/vrelonlayout/ -->
   <defs>
     <marker id="cl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
@@ -41,5 +41,5 @@
     <rect x="164.0" y="184.0" width="110.0" height="44.0" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
     <text x="219.0" y="210.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#0f172a">Audit Log</text>
   </g>
-  <text x="590.0" y="256.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="#94a3b8">CleanLayout 1.0 Evaluation</text>
+  <text x="590.0" y="256.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="#94a3b8">VrelonLayout 1.0 Evaluation</text>
 </svg>

@@ -35,5 +35,5 @@ func main() {
 	dll.NewProc("cl_session_move_node").Call(h, cstr("a"), 0, 0)
 	dll.NewProc("cl_session_destroy").Call(h)
 	if events < 1 { panic("expected >= 1 native event") }
-	fmt.Printf("CleanLayout Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
+	fmt.Printf("VrelonLayout Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
 }

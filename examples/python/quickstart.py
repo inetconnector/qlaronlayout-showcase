@@ -1,8 +1,8 @@
-"""CleanLayout Quickstart — Real Sugiyama hierarchical graph layout & SVG rendering."""
+"""VrelonLayout Quickstart — Real Sugiyama hierarchical graph layout & SVG rendering."""
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cleanlayout import LayoutSession
+from vrelonlayout import LayoutSession
 
 def main():
     lib_path = sys.argv[1] if len(sys.argv) > 1 else None
@@ -12,7 +12,7 @@ def main():
     with LayoutSession(graph, lib_path) as sess:
         svg = sess.render_svg()
         assert "<svg" in svg and "Start" in svg
-        print(f"PASS cleanlayout quickstart: svg={len(svg)}B")
+        print(f"PASS vrelonlayout quickstart: svg={len(svg)}B")
 
 if __name__ == "__main__":
     main()

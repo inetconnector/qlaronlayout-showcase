@@ -2,19 +2,19 @@
   <strong>🇺🇸 English</strong> · <a href="./README.de.md">🇩🇪 Deutsch</a>
 </p>
 
-# CleanLayout (`v1.0.0`) — Official Public Showcase
+# VrelonLayout (`v1.0.0`) — Official Public Showcase
 
 [![RenderLabels Suite](https://img.shields.io/badge/RenderLabels-SDK%20Suite-0f766e)](https://renderlabels.com/products/)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/cleanlayout/)
-[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/cleanlayout/)
-[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/cleanlayout-1.0.0.cdx.json)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/vrelonlayout/)
+[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/vrelonlayout/)
+[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/vrelonlayout-1.0.0.cdx.json)
 [![License](https://img.shields.io/badge/Demo%20Code-MIT-64748b)](./LICENSE)
 
 > **Zero-Dependency Rust Automatic Graph Layout, Constraint Solver, A* Obstacle Router & VAL-001..012 Validator SDK**
 >
-> 🌐 **Product Page:** https://renderlabels.com/cleanlayout/ · 📖 **Manual:** https://renderlabels.com/cleanlayout/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/cleanlayout/#playground
+> 🌐 **Product Page:** https://renderlabels.com/vrelonlayout/ · 📖 **Manual:** https://renderlabels.com/vrelonlayout/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/vrelonlayout/#playground
 
-![CleanLayout Preview](./samples/previews/preview.svg)
+![VrelonLayout Preview](./samples/previews/preview.svg)
 
 ## Overview & Core Capabilities
 
@@ -26,7 +26,7 @@
 
 - **Supported Platforms:** `win-x64, linux-x64, wasm32`
 - **Language Bindings:** `Rust, C, C++, C#/.NET, Python, Node.js/WASM, Go, Java, PHP, CLI`
-- **Offline Licensing:** RFC 8032 Ed25519 (`CLEANLAYOUT1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
+- **Offline Licensing:** RFC 8032 Ed25519 (`VRELONLAYOUT1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
 
 ## Industry Use Cases & Enterprise Scenarios
 
@@ -41,11 +41,11 @@
 
 ```bash
 # 1. Clone this showcase repository
-git clone https://github.com/renderlabels/cleanlayout-showcase.git
-cd cleanlayout-showcase
+git clone https://github.com/renderlabels/vrelonlayout-showcase.git
+cd vrelonlayout-showcase
 
 # 2. Download the official multi-architecture SDK archive from renderlabels.com
-#    https://renderlabels.com/cleanlayout/cleanlayout-sdk-1.0.0.zip
+#    https://renderlabels.com/vrelonlayout/vrelonlayout-sdk-1.0.0.zip
 
 # 3. Run the Python quickstart
 python examples/python/quickstart.py
@@ -59,7 +59,7 @@ python examples/scenarios/enterprise_scenario.py
 ```mermaid
 flowchart LR
   In["Synthetic Input<br/>samples/inputs/multiport_workflow.json"] --> App["Host Application<br/>Python / C# / Go / Rust / WASM"]
-  App --> ABI["Stable C-ABI / WASM-ABI<br/>CleanLayout v1.0.0"]
+  App --> ABI["Stable C-ABI / WASM-ABI<br/>VrelonLayout v1.0.0"]
   ABI --> Out["Deterministic Output<br/>SVG / PDF / JSON / Validation"]
 ```
 
@@ -69,9 +69,9 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 | Workload | Interface | p50 | p95 | Throughput |
 |---|---|---:|---:|---:|
-| 50 Nodes / 80 Edges (Balanced + VAL-001..012) | `cleanlayout.exe (release, Win x64)` | 4036.9 µs | 5256.5 µs | **247.7 ops/s** |
-| 100 Nodes / 200 Edges (Balanced + VAL-001..012) | `cleanlayout.exe (release, Win x64)` | 21160.9 µs | 31011.9 µs | **47.3 ops/s** |
-| 500 Nodes / 1,000 Edges (Interactive + VAL-001..012) | `cleanlayout.exe (release, Win x64)` | 301064.8 µs | 360546.0 µs | **3.3 ops/s** |
+| 50 Nodes / 80 Edges (Balanced + VAL-001..012) | `vrelonlayout.exe (release, Win x64)` | 4036.9 µs | 5256.5 µs | **247.7 ops/s** |
+| 100 Nodes / 200 Edges (Balanced + VAL-001..012) | `vrelonlayout.exe (release, Win x64)` | 21160.9 µs | 31011.9 µs | **47.3 ops/s** |
+| 500 Nodes / 1,000 Edges (Interactive + VAL-001..012) | `vrelonlayout.exe (release, Win x64)` | 301064.8 µs | 360546.0 µs | **3.3 ops/s** |
 
 ## Standards, Conformance & Scope Boundaries
 
@@ -90,5 +90,5 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 - **Showcase Demo Code in this Repo:** MIT License ([LICENSE](./LICENSE))
 - **Commercial SDK Binaries & 14-Day Trial Key:** https://renderlabels.com/pricing.html
-- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/cleanlayout-1.0.0.cdx.json
+- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/vrelonlayout-1.0.0.cdx.json
 - **Umbrella Suite Hub (All 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase

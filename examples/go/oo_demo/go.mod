@@ -1,3 +1,3 @@
-module renderlabels/cleanlayout_oo
+module renderlabels/vrelonlayout_oo
 
 go 1.21

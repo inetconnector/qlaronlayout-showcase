@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using RenderLabels.CleanLayout;
+using RenderLabels.VrelonLayout;
 
 class Program
 {
@@ -8,7 +8,7 @@ class Program
     {
         var events = new List<uint>();
         string graph = "{\"schemaVersion\":\"1.0\",\"options\":{\"direction\":\"LR\"},\"nodes\":[{\"id\":\"n1\",\"label\":\"Start\",\"width\":120,\"height\":60},{\"id\":\"n2\",\"label\":\"End\",\"width\":120,\"height\":60}],\"edges\":[{\"id\":\"e1\",\"source\":{\"node\":\"n1\"},\"target\":{\"node\":\"n2\"}}]}";
-        using var session = new CleanLayoutSession(graph);
+        using var session = new VrelonLayoutSession(graph);
         session.OnEvent += (code, _) => events.Add(code);
 
         session.SetProperty("node", "n1", "label", "API Gateway");
@@ -22,7 +22,7 @@ class Program
         if (!svg.Contains("<svg") || !dot.Contains("digraph")) return 4;
         if (events.Count < 3) return 5;
 
-        Console.WriteLine($"C# CleanLayout OO SDK PASS (rev={session.Revision}, events={events.Count}, svg={svg.Length}B)");
+        Console.WriteLine($"C# VrelonLayout OO SDK PASS (rev={session.Revision}, events={events.Count}, svg={svg.Length}B)");
         return 0;
     }
 }

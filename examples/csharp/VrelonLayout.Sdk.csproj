@@ -4,10 +4,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>CleanLayout.Sdk</AssemblyName>
-    <RootNamespace>RenderLabels.CleanLayout</RootNamespace>
+    <AssemblyName>VrelonLayout.Sdk</AssemblyName>
+    <RootNamespace>RenderLabels.VrelonLayout</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="CleanLayoutNative.cs" />
+    <Compile Include="VrelonLayoutNative.cs" />
   </ItemGroup>
 </Project>

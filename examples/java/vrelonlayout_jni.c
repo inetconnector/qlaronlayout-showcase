@@ -13,7 +13,7 @@ extern int cl_session_move_node(void*, const char*, double, double); extern uint
 static int g_events = 0;
 static void on_ev(uint32_t ev, const char* p, void* u) { (void)ev;(void)p;(void)u; g_events++; }
 
-JNIEXPORT jstring JNICALL Java_CleanLayoutSdk_nativeSelfTest(JNIEnv* env, jclass cls) {
+JNIEXPORT jstring JNICALL Java_VrelonLayoutSdk_nativeSelfTest(JNIEnv* env, jclass cls) {
     (void)cls;
     g_events = 0;
     const char* ver = cl_api_version();

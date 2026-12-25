@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "cleanlayout.h"
+#include "vrelonlayout.h"
 
 static void on_layout_event(uint32_t event_code, const char* event_json, void* user_data) {
     int* counter = (int*)user_data;
@@ -17,7 +17,7 @@ int main(void) {
         "\"edges\":[{\"id\":\"ab\",\"source\":{\"node\":\"a\",\"port\":\"a.out\"},\"target\":{\"node\":\"b\",\"port\":\"b.in\"}},"
         "{\"id\":\"bc\",\"source\":{\"node\":\"b\",\"port\":\"b.out\"},\"target\":{\"node\":\"c\",\"port\":\"c.in\"}}]}";
 
-    printf("CleanLayout ABI v%s\n", cl_api_version());
+    printf("VrelonLayout ABI v%s\n", cl_api_version());
     ClSession* sess = cl_session_create(graph);
     if (!sess) return 1;
 

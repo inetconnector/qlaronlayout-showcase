@@ -1,6 +1,6 @@
 <?php
-// CleanLayout PHP 8 FFI OO Wrapper with Properties & Native Events
-class CleanLayoutSdk {
+// VrelonLayout PHP 8 FFI OO Wrapper with Properties & Native Events
+class VrelonLayoutSdk {
     public FFI $ffi;
     public $h;
     public int $events = 0;
@@ -29,10 +29,10 @@ class CleanLayoutSdk {
     }
 }
 if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
-    $dll = $argv[1] ?? 'C:\\Users\\frede\\Projekte\\CleanLayout\\target\\release\\cleanlayout_ffi.dll';
-    $sdk = new CleanLayoutSdk($dll);
+    $dll = $argv[1] ?? 'C:\\Users\\frede\\Projekte\\VrelonLayout\\target\\release\\vrelonlayout_ffi.dll';
+    $sdk = new VrelonLayoutSdk($dll);
     $sdk->runDemo();
     assert($sdk->events >= 1, 'Expected native events');
-    echo "CleanLayout PHP OO FFI PASS (version=" . $sdk->version() . ", events=" . $sdk->events . ")\n";
+    echo "VrelonLayout PHP OO FFI PASS (version=" . $sdk->version() . ", events=" . $sdk->events . ")\n";
     $sdk->close();
 }
